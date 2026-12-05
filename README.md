@@ -9,6 +9,7 @@ Reads a Roblox-style snapshot JSON from `/input/<id>.in` and writes `{"ranked": 
 - **Per-game features (14):** computed from the 14-day `daily_visits` series and snapshot fields (`rate30`, `log_total`, `accel`, `week_growth`, `spike`, `fav_ratio`, `session`, `log_age`, `slope`, `active_days`, `headroom`, `rate_per_age`, `share_recent`) plus platform drift.
 - **Platform drift:** median of per-game last-7d / prior-7d visit ratios across the snapshot (a proxy for the week regime).
 - **Model:** a gradient-boosted tree model (`weights.json`, 300 trees, lr 0.1) trained offline on the 12 public practice snapshots; scores each eligible game and ranks descending.
+- **Final ranking adjustment:** the final ranking applies a 0.3 spike penalty and 0.2 session penalty to the model score.
 - **Pick count by drift:** `drift < 0.93` → 0 picks (drifting down), `< 1.0` → 3 (quiet), `< 1.15` → 5 (normal), else → 10 (viral).
 
 ## Constraints

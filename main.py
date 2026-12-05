@@ -18,6 +18,9 @@ FEAT_NAMES = [
     "active_days", "headroom", "rate_per_age", "share_recent",
 ]
 
+SPIKE_PENALTY = 0.3
+SESSION_PENALTY = 0.2
+
 
 def features(g, drift):
     dv = g["daily_visits"]
@@ -107,7 +110,7 @@ def main():
         if g["visits"] >= 25000 or sum(g["daily_visits"]) == 0:
             continue
         f = features(g, drift)
-        scored.append((raw_score(m0, lr, trees, f), g["id"]))
+        scored.append((raw_score(m0, lr, trees, f) - SESSION_PENALTY * f[6] - SPIKE_PENALTY * f[4], g["id"]))
     scored.sort(reverse=True)
     k = pick_count(drift)
     ranked = [gid for _, gid in scored[:k]]
