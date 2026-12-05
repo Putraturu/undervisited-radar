@@ -2,7 +2,7 @@
 """Undervisited Radar: rank eligible games most likely to break out.
 
 Reads a snapshot (argv[1]), writes {"ranked": [...]} (argv[2]).
-Stdlib only; a gradient-boosted model stored in weights.json.
+Stdlib only; a gradient-boosted model stored in weights.json, with a spike/session ranking penalty.
 """
 import json
 import math
