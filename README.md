@@ -27,4 +27,4 @@ All 12 practice snapshots score >= 0.4 (bars passed) and `ex1` scores 1.0; total
 
 MIT (see `LICENSE`).
 
-Model version: v2 (spike/session penalty).
+Model version: v3 (full rewrite, spike/session penalty).
