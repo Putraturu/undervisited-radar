@@ -3,6 +3,7 @@
 
 Reads a snapshot (argv[1]), writes {"ranked": [...]} (argv[2]).
 Stdlib only; a gradient-boosted model stored in weights.json, with a spike/session ranking penalty.
+The pick count is 0, 3, 5 or 10 depending on measured platform drift.
 """
 import json
 import math
